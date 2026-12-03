@@ -18,7 +18,7 @@ MAVİKU; kullanıcıların **görevlerini**, **projelerini**, **yaşam alanları
    - `database/schema.sql` dosyasını içe aktarın (Import). Bu işlem `maviku_db` veritabanını ve tüm tabloları (`users`, `workspaces`, `areas`, `projects`, `tasks`, `contacts`, `financial_transactions`) oluşturur.
 
 3. **Veritabanı Ayarlarını Kontrol Edin:**
-   - [config/config.php](config/config.php) dosyasını açın ve AppServ MySQL kullanıcı adı/parolanıza göre `DB_USER` ve `DB_PASS` değerlerini güncelleyin (varsayılan: `admin` / `admin1`).
+   - Veritabanı bağlantı bilgilerini `MAVIKU_DB_HOST`, `MAVIKU_DB_PORT`, `MAVIKU_DB_NAME`, `MAVIKU_DB_USER` ve `MAVIKU_DB_PASS` ortam değişkenleriyle ayarlayın. Parola kaynak kodda saklanmaz; ortam değişkenlerini tanımladıktan sonra Apache'yi yeniden başlatın.
 
 4. **Uygulamayı Çalıştırın:**
    - Tarayıcıdan `http://localhost/maviku/` adresini açın.

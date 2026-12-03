@@ -24,5 +24,5 @@ define('DB_HOST', getenv('MAVIKU_DB_HOST') ?: '127.0.0.1');
 define('DB_PORT', getenv('MAVIKU_DB_PORT') ?: '3306');
 define('DB_NAME', getenv('MAVIKU_DB_NAME') ?: 'maviku_db');
 define('DB_USER', getenv('MAVIKU_DB_USER') ?: 'root');
-define('DB_PASS', getenv('MAVIKU_DB_PASS') !== false ? getenv('MAVIKU_DB_PASS') : 'root1234');
+define('DB_PASS', getenv('MAVIKU_DB_PASS') !== false ? getenv('MAVIKU_DB_PASS') : '');
 define('DB_CHARSET', 'utf8mb4');
