@@ -18,12 +18,9 @@ MAVİKU; kullanıcıların **görevlerini**, **projelerini**, **yaşam alanları
    - `database/schema.sql` dosyasını içe aktarın (Import). Bu işlem `maviku_db` veritabanını ve tüm tabloları (`users`, `workspaces`, `areas`, `projects`, `tasks`, `contacts`, `financial_transactions`) oluşturur.
 
 3. **Veritabanı Ayarlarını Kontrol Edin:**
-   - [config/config.php](config/config.php) dosyasını açın ve AppServ MySQL kullanıcı adı/parolanıza göre `DB_USER` ve `DB_PASS` değerlerini güncelleyin (varsayılan: `root` / `root1234`).
+   - [config/config.php](config/config.php) dosyasını açın ve AppServ MySQL kullanıcı adı/parolanıza göre `DB_USER` ve `DB_PASS` değerlerini güncelleyin (varsayılan: `admin` / `admin1`).
 
 4. **Uygulamayı Çalıştırın:**
    - Tarayıcıdan `http://localhost/maviku/` adresini açın.
    - **Kayıt Ol** ekranından yeni bir hesap oluşturduğunuzda size özel çalışma alanınız ve 4 hazır yaşam alanınız (*Eğitim*, *İş Hayatı*, *Projeler*, *Özel Yaşam*) otomatik olarak oluşturulur.
 
-## Logo Değiştirme
-
-- Geçici marka logosu `assets/images/maviku-logo.png` dosyasında yer almaktadır. Kendi logonuzu kullanmak için aynı dosya adıyla değiştirmeniz yeterlidir.

@@ -73,6 +73,7 @@ $navItems = [
   <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
   <title><?php echo e($pageTitle . ' - ' . APP_NAME); ?></title>
   <link rel="icon" type="image/png" href="<?php echo e(asset_url('assets/images/maviku-logo.png')); ?>">
+  <!-- Sayfa açılışında kayıtlı tema tercihini CSS yüklenmeden önce uygular -->
   <script>
     (function () {
       try {
@@ -100,6 +101,7 @@ $navItems = [
       <button type="button" id="closeSidebarBtn" class="sidebar-close-btn" aria-label="Menüyü Kapat">&times;</button>
     </div>
 
+    <!-- Çalışma alanı bilgi kartı -->
     <div class="workspace-pill" title="<?php echo e($user['workspace_name']); ?>">
       <span class="workspace-pill-dot"></span>
       <div class="workspace-pill-info">
@@ -108,6 +110,7 @@ $navItems = [
       </div>
     </div>
 
+    <!-- Modül navigasyon bağlantıları -->
     <nav class="sidebar-nav">
       <?php foreach ($navItems as $item): ?>
         <a href="<?php echo e($item['href']); ?>" class="nav-item <?php echo $activeNav === $item['key'] ? 'active' : ''; ?>">
@@ -117,6 +120,7 @@ $navItems = [
       <?php endforeach; ?>
     </nav>
 
+    <!-- Kullanıcı kartı, tema değiştirici ve güvenli çıkış -->
     <div class="sidebar-footer">
       <div class="user-mini-card">
         <div class="user-avatar"><?php echo e($initials); ?></div>
@@ -160,6 +164,7 @@ $navItems = [
     </header>
 
     <main class="page-content">
+      <!-- Diğer sayfalardan gelen bildirim (flash) mesajları -->
       <?php if (!empty($flashes)): ?>
         <div class="flash-stack">
           <?php foreach ($flashes as $flash): ?>

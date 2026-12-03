@@ -9,18 +9,22 @@
 
 require_once __DIR__ . '/includes/init.php';
 
+// Oturum zaten açıksa kullanıcıyı doğrudan Ana Panel'e yönlendir
 redirect_if_authenticated();
 
 $errors = [];
 $email = '';
 
+// Giriş formu gönderildiyse kimlik bilgilerini sunucu tarafında doğrula
 if (is_post()) {
+    // CSRF güvenlik belirtecini kontrol et
     if (!verify_csrf()) {
         $errors[] = 'Güvenlik doğrulaması başarısız oldu. Lütfen sayfayı yenileyip tekrar deneyin.';
     } else {
         $email = isset($_POST['email']) ? trim((string)$_POST['email']) : '';
         $password = isset($_POST['password']) ? (string)$_POST['password'] : '';
 
+        // Temel alan doğrulamaları
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Lütfen geçerli bir e-posta adresi girin.';
         }
@@ -28,6 +32,7 @@ if (is_post()) {
             $errors[] = 'Lütfen parolanızı girin.';
         }
 
+        // Doğrulama hatası yoksa kullanıcıyı ve çalışma alanını veritabanından çek
         if (empty($errors)) {
             $stmt = $pdo->prepare(
                 'SELECT u.id, u.full_name, u.email, u.password_hash,
@@ -40,6 +45,7 @@ if (is_post()) {
             $stmt->execute([':email' => mb_strtolower($email, 'UTF-8')]);
             $row = $stmt->fetch();
 
+            // Parola özetini (hash) doğrula; başarılıysa yeni session ID ile oturum başlat
             if ($row && password_verify($password, $row['password_hash'])) {
                 login_user_session(
                     [
@@ -61,6 +67,7 @@ if (is_post()) {
     }
 }
 
+// Önceki sayfadan gelen bildirimleri al ve güvenli çıkış parametresini işle
 $flashes = get_flashes();
 if (isset($_GET['logged_out']) && $_GET['logged_out'] === '1') {
     $flashes[] = [
@@ -76,6 +83,7 @@ if (isset($_GET['logged_out']) && $_GET['logged_out'] === '1') {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Giriş Yap - <?php echo e(APP_NAME); ?></title>
   <link rel="icon" type="image/png" href="<?php echo e(asset_url('assets/images/maviku-logo.png')); ?>">
+  <!-- Sayfa açılışında koyu/açık tema tercihini erken uygular (beyaz parlamayı önler) -->
   <script>
     (function () {
       try {

@@ -10,13 +10,16 @@
 
 require_once __DIR__ . '/includes/init.php';
 
+// Zaten giriş yapmış kullanıcıyı Ana Panel'e yönlendir
 redirect_if_authenticated();
 
 $errors = [];
 $fullName = '';
 $email = '';
 
+// Kayıt formu gönderildiyse verileri doğrula ve yeni hesap oluştur
 if (is_post()) {
+    // CSRF güvenlik belirteci kontrolü
     if (!verify_csrf()) {
         $errors[] = 'Güvenlik doğrulaması başarısız oldu. Lütfen sayfayı yenileyip tekrar deneyin.';
     } else {
@@ -25,6 +28,7 @@ if (is_post()) {
         $password = isset($_POST['password']) ? (string)$_POST['password'] : '';
         $passwordConfirm = isset($_POST['password_confirm']) ? (string)$_POST['password_confirm'] : '';
 
+        // Ad soyad, e-posta ve parola doğrulamaları
         if ($fullName === '' || mb_strlen($fullName, 'UTF-8') < 2) {
             $errors[] = 'Ad soyad alanı en az 2 karakter olmalıdır.';
         } elseif (mb_strlen($fullName, 'UTF-8') > 120) {
@@ -45,6 +49,7 @@ if (is_post()) {
             $errors[] = 'Girdiğiniz parolalar birbiriyle eşleşmiyor.';
         }
 
+        // Doğrulama başarılıysa e-posta benzersizliğini kontrol et ve kaydı başlat
         if (empty($errors)) {
             $normalizedEmail = mb_strtolower($email, 'UTF-8');
             $checkStmt = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
@@ -54,6 +59,7 @@ if (is_post()) {
                 $errors[] = 'Bu e-posta adresi ile zaten kayıtlı bir hesap bulunuyor.';
             } else {
                 try {
+                    // Kullanıcı + çalışma alanı + 4 hazır yaşam alanını transaction ile oluştur
                     $result = register_user_with_workspace($pdo, $fullName, $normalizedEmail, $password);
                     login_user_session($result['user'], $result['workspace']);
                     set_flash('success', 'MAVİKU dünyasına hoş geldin! Çalışma alanın ve varsayılan yaşam alanların hazırlandı.');
@@ -74,6 +80,7 @@ if (is_post()) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kayıt Ol - <?php echo e(APP_NAME); ?></title>
   <link rel="icon" type="image/png" href="<?php echo e(asset_url('assets/images/maviku-logo.png')); ?>">
+  <!-- Sayfa açılışında koyu/açık tema tercihini erken uygular (beyaz parlamayı önler) -->
   <script>
     (function () {
       try {
